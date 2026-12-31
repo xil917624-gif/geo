@@ -1,1408 +1,344 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>广东新高考地理 · 信息战通关雷达 (概念版)</title>
-<style>
-  :root {
-    --bg: #F4F6F3;
-    --surface: #FFFFFF;
-    --surface-soft: #EEF2EC;
-    --text: #1F2924;
-    --text-muted: #5C6B63;
-    --border: #DCE3DC;
-    --accent: #2D6A4F;
-    --accent-soft: #E6F2EC;
-    --accent-text: #1B4332;
-    --warm: #B45309;
-    --warm-soft: #FEF3C7;
-    --red: #C81E1E;
-    --red-bg: #FDE8E8;
-    --yellow: #B45309;
-    --yellow-bg: #FEF3C7;
-    --green: #15803D;
-    --green-bg: #DCFCE7;
-    --stale-bg: #F3F4F6;
-    --stale-text: #6B7280;
-    --purple: #6D28D9;
-    --purple-bg: #EDE9FE;
-    --shadow: 0 2px 8px rgba(25, 40, 32, 0.05);
-    --radius: 14px;
-  }
-
-  [data-theme="dark"] {
-    --bg: #131816;
-    --surface: #1C2320;
-    --surface-soft: #242E2A;
-    --text: #E6EFEA;
-    --text-muted: #97A8A0;
-    --border: #2E3B35;
-    --accent: #52B788;
-    --accent-soft: #1B362A;
-    --accent-text: #95D5B2;
-    --warm: #F59E0B;
-    --warm-soft: #3B2B12;
-    --red: #F87171;
-    --red-bg: #3D1A1A;
-    --yellow: #FBBF24;
-    --yellow-bg: #3A2C11;
-    --green: #4ADE80;
-    --green-bg: #153522;
-    --stale-bg: #262C29;
-    --stale-text: #8C9992;
-    --purple: #A78BFA;
-    --purple-bg: #2B2046;
-    --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-  }
-
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-  body {
-    margin: 0;
-    padding: 0 0 82px 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
-    line-height: 1.5;
-    font-size: 14px;
-    transition: background 0.2s, color 0.2s;
-  }
-
-  /* Header */
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 14px 10px;
-  }
-  .topbar-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-  .brand-title {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.2px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .brand-sub {
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-  .icon-btn {
-    border: 1px solid var(--border);
-    background: var(--surface-soft);
-    color: var(--text);
-    border-radius: 10px;
-    padding: 6px 10px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  /* Mode Switcher */
-  .mode-bar {
-    display: flex;
-    gap: 6px;
-    margin-top: 10px;
-    background: var(--surface-soft);
-    padding: 4px;
-    border-radius: 11px;
-  }
-  .mode-btn {
-    flex: 1;
-    border: none;
-    background: transparent;
-    color: var(--text-muted);
-    padding: 7px 6px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.15s;
-  }
-  .mode-btn.active {
-    background: var(--surface);
-    color: var(--accent-text);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-  }
-
-  /* Container */
-  .container {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 12px 12px 16px;
-  }
-
-  /* Summary Progress Strip */
-  .stats-strip {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .stat-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 10px 8px;
-    text-align: center;
-    box-shadow: var(--shadow);
-  }
-  .stat-val {
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--accent);
-  }
-  .stat-label {
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-
-  /* Card Base */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px;
-    margin-bottom: 12px;
-    box-shadow: var(--shadow);
-  }
-  .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  .section-title {
-    font-size: 14px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: var(--surface-soft);
-    color: var(--text-muted);
-  }
-  .badge-accent { background: var(--accent-soft); color: var(--accent-text); }
-  .badge-warm { background: var(--warm-soft); color: var(--warm); }
-  .badge-green { background: var(--green-bg); color: var(--green); }
-  .badge-red { background: var(--red-bg); color: var(--red); }
-  .badge-purple { background: var(--purple-bg); color: var(--purple); }
-
-  /* ROI Card */
-  .roi-card {
-    border: 1.5px solid var(--accent);
-    background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 42%);
-  }
-  .roi-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 10px 12px;
-    margin-top: 8px;
-  }
-  .roi-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .roi-rank {
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 2px 6px;
-    border-radius: 6px;
-    margin-right: 6px;
-  }
-  .roi-meta {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 4px;
-  }
-  .roi-actions {
-    display: flex;
-    gap: 8px;
-    margin-top: 8px;
-    flex-wrap: wrap;
-  }
-
-  /* Track Divider */
-  .track-header {
-    margin: 16px 2px 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-  }
-  .track-title {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--accent-text);
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-  }
-  .track-desc {
-    font-size: 11px;
-    color: var(--text-muted);
-  }
-
-  /* Module Accordion */
-  .module-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    margin-bottom: 10px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-  }
-  .module-head {
-    padding: 13px 14px;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-  .module-left { flex: 1; min-width: 0; }
-  .module-title {
-    font-size: 14px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .module-sub {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 3px;
-  }
-  .prog-track {
-    height: 6px;
-    background: var(--surface-soft);
-    border-radius: 999px;
-    margin-top: 8px;
-    overflow: hidden;
-  }
-  .prog-fill {
-    height: 100%;
-    background: var(--accent);
-    border-radius: 999px;
-    transition: width 0.25s;
-  }
-  .module-body {
-    border-top: 1px solid var(--border);
-    padding: 10px 12px 12px;
-    background: var(--bg);
-    display: none;
-  }
-  .module-card.open .module-body { display: block; }
-
-  /* Exam Point Card */
-  .point-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 11px 12px;
-    margin-bottom: 8px;
-  }
-  .point-box:last-child { margin-bottom: 0; }
-  .point-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .point-name { font-weight: 700; font-size: 13.5px; }
-  .point-tip {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 4px;
-  }
-  .peel-btn {
-    margin-top: 8px;
-    width: 100%;
-    border: 1px dashed var(--border);
-    background: var(--surface-soft);
-    color: var(--text);
-    padding: 7px 10px;
-    border-radius: 9px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    text-align: left;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .bricks-wrap {
-    margin-top: 8px;
-    padding-left: 8px;
-    border-left: 2.5px solid var(--accent);
-    display: none;
-  }
-  .bricks-wrap.open { display: block; }
-
-  /* Brick Row */
-  .brick-card {
-    background: var(--surface-soft);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px;
-    margin-bottom: 8px;
-  }
-  .brick-card:last-child { margin-bottom: 0; }
-  .brick-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-  .brick-name {
-    font-weight: 700;
-    font-size: 13px;
-  }
-  .brick-bound {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 5px;
-    background: var(--surface);
-    padding: 6px 8px;
-    border-radius: 7px;
-    border-left: 3px solid var(--accent);
-  }
-  .brick-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    margin-top: 8px;
-    flex-wrap: wrap;
-  }
-
-  /* Status Pill Button */
-  .status-btn {
-    border: none;
-    border-radius: 999px;
-    padding: 5px 10px;
-    font-size: 11.5px;
-    font-weight: 700;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-  .st-0 { background: var(--red-bg); color: var(--red); }
-  .st-1 { background: var(--yellow-bg); color: var(--yellow); }
-  .st-2 { background: var(--green-bg); color: var(--green); }
-  .st-stale { background: var(--stale-bg); color: var(--stale-text); border: 1px dashed var(--text-muted); }
-
-  .ai-btn {
-    border: 1px solid var(--accent);
-    background: var(--surface);
-    color: var(--accent-text);
-    border-radius: 8px;
-    padding: 5px 9px;
-    font-size: 11.5px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  /* Hidden Spatial Rescue Drawer */
-  .rescue-toggle {
-    margin-top: 7px;
-    border: none;
-    background: transparent;
-    color: var(--warm);
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 2px 0;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .rescue-box {
-    display: none;
-    margin-top: 6px;
-    padding: 8px;
-    background: var(--warm-soft);
-    border-radius: 8px;
-    border: 1px dashed var(--warm);
-  }
-  .rescue-box.open { display: block; }
-  .rescue-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 0;
-    border-bottom: 1px solid rgba(180,83,9,0.15);
-    font-size: 12px;
-  }
-  .rescue-row:last-child { border-bottom: none; padding-bottom: 0; }
-  .rescue-btn {
-    border: 1px solid var(--warm);
-    background: var(--surface);
-    color: var(--warm);
-    border-radius: 999px;
-    padding: 3px 8px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-  .rescue-btn.flagged {
-    background: var(--red);
-    border-color: var(--red);
-    color: #fff;
-  }
-
-  /* Patch Box */
-  .patch-input-row {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 10px;
-  }
-  .text-input {
-    flex: 1;
-    border: 1px solid var(--border);
-    background: var(--surface-soft);
-    color: var(--text);
-    border-radius: 10px;
-    padding: 9px 10px;
-    font-size: 13px;
-    outline: none;
-  }
-  .primary-btn {
-    border: none;
-    background: var(--accent);
-    color: #fff;
-    border-radius: 10px;
-    padding: 9px 13px;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-  .patch-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 10px;
-    background: var(--surface-soft);
-    border-radius: 10px;
-    margin-bottom: 7px;
-  }
-
-  /* Sandbox Table */
-  .sb-row {
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 11px 12px;
-    margin-bottom: 8px;
-    background: var(--surface-soft);
-  }
-  .sb-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 700;
-    font-size: 13.5px;
-    margin-bottom: 4px;
-  }
-  .sb-desc {
-    font-size: 12.5px;
-    color: var(--text-muted);
-  }
-
-  /* Bottom Nav */
-  .bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-    z-index: 60;
-  }
-  .nav-btn {
-    border: none;
-    background: transparent;
-    color: var(--text-muted);
-    font-size: 11px;
-    font-weight: 600;
-    padding: 5px 2px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    cursor: pointer;
-  }
-  .nav-btn .nav-ico { font-size: 17px; }
-  .nav-btn.active { color: var(--accent); }
-
-  /* Filter Pills */
-  .filter-row {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 10px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-  }
-  .pill {
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text-muted);
-    border-radius: 999px;
-    padding: 5px 11px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .pill.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-
-  /* Toast */
-  .toast {
-    position: fixed;
-    bottom: 84px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: #1F2924;
-    color: #fff;
-    padding: 9px 16px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 600;
-    opacity: 0;
-    pointer-events: none;
-    transition: 0.22s;
-    z-index: 100;
-    max-width: 90%;
-    text-align: center;
-  }
-  [data-theme="dark"] .toast {
-    background: #E6EFEA;
-    color: #131816;
-  }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  .tab-view { display: none; }
-  .tab-view.active { display: block; }
-  .small-muted { font-size: 11.5px; color: var(--text-muted); }
-  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1D5B47">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="地理上帝视角">
+  <meta name="description" content="希的高考地理上帝视角 V1 · 2027广东新高考地理赋分制信息战作战雷达，三层剥根、统一性价比标尺、防假会自检与外部AI防超纲指挥舱。">
+  <title>希的高考地理上帝视角 · V1</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-row">
-    <div>
-      <div class="brand-title">🧭 广东新高考地理 · 信息战雷达</div>
-      <div class="brand-sub">赋分制专版 · 16选+3大题 · 只管指路与拆根，不塞讲义</div>
-    </div>
-    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙 深色</button>
-  </div>
-  <div class="mode-bar">
-    <button class="mode-btn active" id="modeCore" onclick="setMode('core')">🎯 高性价比主盘 (藏低效偏题)</button>
-    <button class="mode-btn" id="modeAll" onclick="setMode('all')">🌐 完整全图 (含地球运动/偏门)</button>
-  </div>
-</header>
-
-<main class="container">
-
-  <!-- TAB 1: 通关地图 -->
-  <section id="tab-map" class="tab-view active">
-    <div class="stats-strip">
-      <div class="stat-box">
-        <div class="stat-val" id="statGreen">0/0</div>
-        <div class="stat-label">核心底砖真题过关</div>
+  <!-- 顶部粘性地形图册导航头 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-main">
+        <div class="brand-wrap">
+          <img src="./icon.svg" alt="罗盘图标" class="brand-logo">
+          <div style="min-width:0;">
+            <h1 class="brand-h1">
+              <span>希的高考地理上帝视角</span>
+              <span class="ver-pill">V1</span>
+            </h1>
+            <div class="brand-sub">2027广东赋分制 · 三层剥根雷达</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="ghost-btn" id="quickCheckTopBtn" onclick="App.openQuickCheckSheet()" title="3分钟摸底快筛">⚡摸底</button>
+          <button class="ghost-btn" id="themeSwitchBtn" onclick="App.toggleTheme()">🌙夜航</button>
+        </div>
       </div>
-      <div class="stat-box">
-        <div class="stat-val" id="statReady">0</div>
-        <div class="stat-label">已解锁可拆真题</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val" id="statRescue">0</div>
-        <div class="stat-label">标红的底图急救</div>
+
+      <div class="mode-switch" role="tablist" aria-label="考点显示范围">
+        <button class="mode-tab active" id="btnModeCore" onclick="App.setMode('core')">🎯 高性价比主盘</button>
+        <button class="mode-tab" id="btnModeAll" onclick="App.setMode('all')">🌐 完整全图 (含止损)</button>
       </div>
     </div>
+  </header>
 
-    <!-- 今日最划算先补 -->
-    <div class="card roi-card">
-      <div class="section-head">
-        <div class="section-title">⚡ 今日最划算先补 Top 3</div>
-        <span class="badge badge-accent">按「联动考点数 × 广东卷权重」算</span>
+  <main class="container">
+
+    <!-- ==================== TAB 1: 上帝视角 (指挥台 + 双轨三层剥根地图) ==================== -->
+    <section id="tab-map" class="tab-pane active" aria-label="上帝视角通关地图">
+
+      <!-- 三格战情条 -->
+      <div class="hud-grid">
+        <div class="hud-cell clickable" onclick="App.switchTab('bricks')">
+          <div class="hud-num" id="hudBricks">0/21</div>
+          <div class="hud-lbl" id="hudBricksSub">核心底砖真题过关</div>
+        </div>
+        <div class="hud-cell">
+          <div class="hud-num" id="hudPoints">0/18</div>
+          <div class="hud-lbl">已解锁广东考法</div>
+        </div>
+        <div class="hud-cell clickable" onclick="App.jumpFromHudAlerts()">
+          <div class="hud-num" id="hudAlerts">0</div>
+          <div class="hud-lbl" id="hudAlertsLbl">待回测 / 初中病根</div>
+        </div>
       </div>
-      <div class="small-muted">点绿这几块万能砖，能同时撬动后面好几个模块。学完能看懂标答黑话先点黄，真题倒推过关再点绿。</div>
-      <div id="roiList"></div>
-    </div>
 
-    <!-- Track A: 自然因果链 -->
-    <div class="track-header">
-      <span class="track-title">⛓️ 轨道 A · 自然地理因果链 (顺着剥洋葱)</span>
-      <span class="track-desc">强前置逻辑，建议从上往下</span>
-    </div>
-    <div id="trackNatural"></div>
+      <!-- 动态提醒横幅（摸底快筛 / 初中病根预警 / 保鲜到期回测） -->
+      <div id="alertStrips"></div>
 
-    <!-- Track B: 人文共享拼装 -->
-    <div class="track-header">
-      <span class="track-title">🧩 轨道 B · 人文与区域翻译库 (扁平拼装)</span>
-      <span class="track-desc">别硬剥树，练材料词→术语</span>
-    </div>
-    <div id="trackHuman"></div>
-  </section>
+      <!-- 唯一核心焦点：此刻最优下一步指挥台 -->
+      <div class="commander-card" id="commanderCard"></div>
 
-  <!-- TAB 2: 共享底砖库 -->
-  <section id="tab-bricks" class="tab-view">
-    <div class="card">
-      <div class="section-head">
-        <div class="section-title">🧱 全站共享底砖总表 (开机体检)</div>
-        <span class="badge badge-accent">一处点绿 · 全站同步</span>
+      <!-- 统一四档性价比标尺说明折叠条 -->
+      <div class="panel" style="padding:10px 13px;">
+        <button class="runner-toggle" onclick="App.toggleDom('rulerLegendBox')" style="color:var(--ink);font-weight:700;">
+          <span>📏 全站统一标尺：学着费不费劲 × 广东真题好不好拿分</span>
+          <span class="muted">看说明 ▾</span>
+        </button>
+        <div class="drawer-pane" id="rulerLegendBox" style="border:none;padding:8px 0 2px;background:transparent;">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div><span class="tag tag-T0">T0 必拿本钱</span> 零基础30~45分钟搞懂，广东卷年年考，看懂即得分，最先扫平。</div>
+            <div><span class="tag tag-T1">T1 提分主力</span> 顺清2~3步因果链（如裂隙地下水、软硬岩层），大题成片解锁。</div>
+            <div><span class="tag tag-T2">T2 剥壳抢分</span> 看似吓人的陌生科研情境或模式迁移，不求满分，抓材料线索稳蹭65%+分。</div>
+            <div><span class="tag tag-T3">T3 战略止损</span> 极烧脑球面几何算太阳角度，耗时久仅占3分，主盘默认藏起，考场限时果断蒙。</div>
+          </div>
+        </div>
       </div>
-      <div class="small-muted">
-        第一天先扫一遍，把你本来就会的直接点绿；还卡壳的留红。标红的「空间底图急救砖」也会自动浮到最下面提醒你。
+
+      <!-- 轨道 A：自然地理动态因果链 -->
+      <div class="track-head">
+        <span class="track-name">⛓️ 轨道 A · 自然地理动态因果链</span>
+        <span class="track-hint">强前置逻辑 · 往下剥到初中病根</span>
       </div>
-    </div>
+      <div id="trackNaturalWrap"></div>
 
-    <div class="filter-row" id="brickFilters">
-      <button class="pill active" onclick="setBrickFilter('all', this)">全部核心砖</button>
-      <button class="pill" onclick="setBrickFilter('natural', this)">自然物理法则</button>
-      <button class="pill" onclick="setBrickFilter('human', this)">人文翻译骨架</button>
-      <button class="pill" onclick="setBrickFilter('todo', this)">未过关 (红/黄)</button>
-      <button class="pill" onclick="setBrickFilter('rescue', this)">🗺️ 空间底图急救</button>
-    </div>
-
-    <div id="bricksLibrary"></div>
-  </section>
-
-  <!-- TAB 3: 真题补丁盒 -->
-  <section id="tab-patch" class="tab-view">
-    <div class="card">
-      <div class="section-head">
-        <div class="section-title">🩹 真题「就地打补丁」黑话盒</div>
-        <span class="badge badge-warm">打完就走 · 不乱扩复习</span>
+      <!-- 轨道 B：人文与区域材料翻译库 -->
+      <div class="track-head">
+        <span class="track-name">🧩 轨道 B · 人文与区域材料翻译库</span>
+        <span class="track-hint">反死背八股 · 练材料细节↔术语</span>
       </div>
-      <div class="small-muted" style="margin-bottom:10px;">
-        拆广东真题时遇到核心底砖里没提过的冷门黑话（如“辐射逆温”“盐结晶风化”“焚风效应”），记在这里，一键让外部 AI 讲清物理机制即可，绝不顺手去翻整本课本。
+      <div id="trackHumanWrap"></div>
+
+    </section>
+
+    <!-- ==================== TAB 2: 共享底砖 (22块零件总表 & 12块初中病根) ==================== -->
+    <section id="tab-bricks" class="tab-pane" aria-label="全站共享底砖库">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">🧱 全站共享核心零件库</h2>
+          <span class="tag tag-brand">一处点绿 · 跨模块同步</span>
+        </div>
+        <div class="muted">
+          解决“跨模块撞车”的总枢纽：每块零件只学一次，点开「🔗 反向推回」就能看到它同时打通了哪几个模块的考题。<strong>黄灯仅代表刚听懂，真题验过点绿才算通关。</strong>
+        </div>
       </div>
-      <div class="patch-input-row">
-        <input class="text-input" id="patchInput" placeholder="输入真题里遇到的生僻黑话，如：盐结晶风化" onkeydown="if(event.key==='Enter')addPatch()">
-        <button class="primary-btn" onclick="addPatch()">+ 记一笔</button>
+
+      <div class="search-row">
+        <input
+          type="search"
+          id="brickSearchInput"
+          class="input-field"
+          placeholder="搜底砖或考点，如：露点、软硬岩、喀斯特、都市圈…"
+          oninput="App.onBrickSearch(this.value)"
+        >
       </div>
-      <div id="patchList"></div>
-    </div>
-  </section>
 
-  <!-- TAB 4: 考场沙盘 & 备份 -->
-  <section id="tab-sandbox" class="tab-view">
-    <div class="card">
-      <div class="section-head">
-        <div class="section-title">⚔️ 广东卷 (16选 + 3大题) 考场实战沙盘</div>
-        <span class="badge badge-red">赋分制 · 踩点给分绝不留白</span>
+      <div class="pill-bar" id="brickFilterBar">
+        <button class="filter-pill active" data-filter="all" onclick="App.setBrickFilter('all')">全部主盘砖</button>
+        <button class="filter-pill" data-filter="T0" onclick="App.setBrickFilter('T0')">🔥 T0 本钱</button>
+        <button class="filter-pill" data-filter="T1" onclick="App.setBrickFilter('T1')">⚡ T1 主力</button>
+        <button class="filter-pill" data-filter="T2" onclick="App.setBrickFilter('T2')">🛡️ T2 剥壳</button>
+        <button class="filter-pill" data-filter="yellow" onclick="App.setBrickFilter('yellow')">🟡 待真题验货</button>
+        <button class="filter-pill" data-filter="todo" onclick="App.setBrickFilter('todo')">未通关(红/黄)</button>
+        <button class="filter-pill" data-filter="due" onclick="App.setBrickFilter('due')">⏳ 到期回测</button>
+        <button class="filter-pill" data-filter="roots" onclick="App.setBrickFilter('roots')">🌱 初中病根库(12)</button>
       </div>
-      <div class="small-muted" style="margin-bottom:10px;">
-        广东地理卷面 100 分折算赋分，75 分钟。比的是全省排名，大题哪怕不会也要从材料里抠词凑踩分点，绝不能空着。
+
+      <div id="bricksLibContainer"></div>
+    </section>
+
+    <!-- ==================== TAB 3: 真题补丁 (标答倒推挖根 + 就地打补丁盒) ==================== -->
+    <section id="tab-patch" class="tab-pane" aria-label="真题黑话补丁盒">
+
+      <!-- 上帝视角真题标答倒推器 -->
+      <div class="panel" style="border-color:var(--brand);">
+        <div class="panel-head">
+          <h2 class="panel-title">🔬 看广东真题标答懵了？一键挖病根</h2>
+          <span class="tag tag-brand">自带22块底砖清单</span>
+        </div>
+        <div class="muted" style="margin-bottom:10px;">
+          拆真题时如果看不懂标准答案为什么这么写，点下面按钮复制专属指令，再把那道<strong>广东真题截图/文字 + 标准答案</strong>发给外部 AI，它会逐句连线材料证据，并直接报出你卡在本站哪块底砖或初中常识上！
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="App.copyUniversalReverseAI()">
+          📋 复制「真题标答倒推 + 病根定位」万能指令
+        </button>
       </div>
-      <div class="sb-row">
-        <div class="sb-head"><span>第 1–16 题 · 单项选择题 (48分)</span><span class="badge badge-accent">建议 25 分钟</span></div>
-        <div class="sb-desc">一组材料带 2–3 题，坑在“细微概念/因果倒置”。<strong>避坑：</strong>拿到题先圈图例、经纬度、时间季节；地球运动类若 2 分钟算不出直接凭直觉选一个跳过，保后面的大题。</div>
+
+      <!-- 就地打补丁黑话盒 -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">🩹 真题「就地打补丁」冷门黑话盒</h2>
+          <span class="tag tag-T1">打完即走 · 绝不乱扩</span>
+        </div>
+        <div class="muted" style="margin-bottom:10px;">
+          拆真题遇到22块主干底砖之外的学术新词（已为你预置近年广东卷考过的4个代表词），随手记在这，花3分钟让 AI 讲清这一个词的机制就走，千万别顺藤摸瓜去啃整本厚教材。
+        </div>
+
+        <div class="patch-form">
+          <div class="patch-form-row">
+            <input
+              type="text"
+              id="patchTermInput"
+              class="input-field"
+              placeholder="输入真题生僻词，如：冻融风化、干热河谷"
+              onkeydown="if(event.key==='Enter')App.addPatch()"
+            >
+            <button class="btn-primary" style="flex:0 0 auto;min-width:88px;" onclick="App.addPatch()">+ 记补丁</button>
+          </div>
+          <input
+            type="text"
+            id="patchNoteInput"
+            class="input-field"
+            placeholder="选填：用自己的一句大白话记下它的机制（防忘）"
+            onkeydown="if(event.key==='Enter')App.addPatch()"
+          >
+        </div>
+
+        <div id="patchListContainer"></div>
       </div>
-      <div class="sb-row">
-        <div class="sb-head"><span>第 17 题 · 人文/产业区位大题 (约18-20分)</span><span class="badge badge-green">主拿分盘 · 15分钟</span></div>
-        <div class="sb-desc">常见产业升级、交通、特色农业。<strong>打法：</strong>把“自然4+人文7”当翻译清单去材料里逐句找对应线索，切忌脱离材料瞎背模板。</div>
+    </section>
+
+    <!-- ==================== TAB 4: 考场&存档 (三重防丢保险箱 + 广东赋分制抢分沙盘) ==================== -->
+    <section id="tab-sandbox" class="tab-pane" aria-label="考场沙盘与防丢存档">
+
+      <!-- 第一屏核心：手机清缓存三重防丢保险箱 -->
+      <div class="panel" style="border-color:var(--brand);">
+        <div class="panel-head">
+          <h2 class="panel-title">💾 手机清缓存防丢 · 三重保险箱</h2>
+          <span class="tag tag-green" id="backupDirtyBadge">随时一键生成口令</span>
+        </div>
+        <div style="margin-bottom:8px;">
+          <span class="tag tag-muted" id="persistStatusBadge">正在检测存储保护…</span>
+        </div>
+        <div class="muted" style="margin-bottom:10px;">
+          <strong>手机竖屏最稳防丢法：</strong>不用去手机文件夹里大海捞针找下载文件！直接点下方「复制微信存档口令」或「复制专属恢复链接」，随手发到自己微信<strong>文件传输助手</strong>或手机备忘录。哪怕清光浏览器缓存甚至换手机，粘回来 1 秒满血复活。
+        </div>
+
+        <div class="flex-row-wrap" style="margin-bottom:10px;">
+          <button class="btn-primary" onclick="App.copySaveCodeForWechat()">📋 复制微信存档口令</button>
+          <button class="btn-secondary" onclick="App.copyBookmarkRestoreUrl()">🔗 复制专属恢复链接</button>
+        </div>
+
+        <label for="liveSaveCode" class="muted" style="display:block;margin-bottom:4px;font-weight:700;">当前实时进度口令（只读预览）：</label>
+        <textarea id="liveSaveCode" class="code-box" readonly onclick="this.select()"></textarea>
+
+        <div style="margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);">
+          <label for="restoreCodeInput" style="font-size:12.5px;font-weight:800;display:block;margin-bottom:5px;">⚡ 粘贴口令 / 链接一键恢复：</label>
+          <div class="patch-form-row">
+            <input
+              type="text"
+              id="restoreCodeInput"
+              class="input-field"
+              placeholder="把微信/备忘录里的 XI1. 口令整段粘进来"
+            >
+            <button class="btn-secondary" style="flex:0 0 auto;min-width:90px;" onclick="App.restoreFromCodeInput()">恢复进度</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="ghost-btn" onclick="App.exportJsonFile()">⬇️ 导出 .json 文件</button>
+          <button class="ghost-btn" onclick="document.getElementById('jsonImportInput').click()">⬆️ 导入 .json (兼容旧版)</button>
+          <button class="ghost-btn" style="color:var(--red);margin-left:auto;" onclick="App.resetAllProgress()">🗑️ 清空重置</button>
+          <input type="file" id="jsonImportInput" accept=".json" style="display:none" onchange="App.importJsonFile(event)">
+        </div>
       </div>
-      <div class="sb-row">
-        <div class="sb-head"><span>第 18 题 · 自然过程/地貌/水文大题 (约18-20分)</span><span class="badge badge-warm">拉分核心 · 18分钟</span></div>
-        <div class="sb-desc">广东卷最爱考“某地貌/现象怎么一步步形成”。<strong>打法：</strong>按时间顺序写因果链（先内力/背景 → 再外力搬运堆积/水热变化 → 最终结果），分点标序号。</div>
+
+      <!-- 广东赋分制真实账本与 75 分钟考场纪律 -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">📊 广东等级赋分制 · 信息战算账</h2>
+          <span class="tag tag-T0">16选(48分)+3大题(52分) · 75分钟</span>
+        </div>
+        <div class="muted">
+          广东地理按全省排名赋分，绝大多数考生原始分扎堆在 <strong>45～65 分绞肉机区间</strong>。在这段密集区，你靠底砖和材料翻译每多抠出 4 分原始分，赋分往往能往上跳 5～7 分！
+        </div>
+        <table class="grade-table" aria-label="广东高考等级赋分档位参考">
+          <thead>
+            <tr>
+              <th>等级(全省排名)</th>
+              <th>赋分区间</th>
+              <th>零基础信息战策略</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A等</strong> (前17%)</td>
+              <td>83～100分</td>
+              <td>多数年份卷面约62~68+即可摸线，大题过程链写完整</td>
+            </tr>
+            <tr>
+              <td><strong>B等</strong> (前17%~50%)</td>
+              <td>71～82分</td>
+              <td><strong>核心主攻靶心！</strong>稳住T0+T1底砖，大题绝不留白</td>
+            </tr>
+            <tr>
+              <td><strong>C等</strong> (前50%~83%)</td>
+              <td>59～70分</td>
+              <td>扫清读图与热力水量本钱砖，即可快速脱离后段</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="brick-chain" style="margin-top:10px;">
+          ⏱️ <strong>75分钟铁血配速（防2026式大阅读量做不完）：</strong>16道选择题控制在 <strong>25～28分钟</strong>（遇T3太阳角度硬算超90秒立刻二选一涂卡翻页！）；留足 <strong>45分钟</strong> 给52分综合大题逐句抠材料踩点，最后2分钟检查涂卡。
+        </div>
       </div>
-      <div class="sb-row">
-        <div class="sb-head"><span>第 19 题 · 区域生态/综合压轴大题 (约12-16分)</span><span class="badge badge-purple">厚脸皮抢分 · 15分钟</span></div>
-        <div class="sb-desc">哪怕是没听过的外国小地方，本质还是老原理迁移。<strong>保底：</strong>第一问问特征必拿；最后一问问措施直接掏“经济+社会+生态”三板斧，结合材料换词写满。</div>
+
+      <!-- 2024-2026 广东反套路大题四大拆壳模具 -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">⚔️ 广东大题 4 类设问拆壳模具</h2>
+          <span class="tag tag-brand">打破死题号押宝</span>
+        </div>
+        <div class="muted" style="margin-bottom:6px;">
+          近年广东卷已打破“17人文+18自然+19生态”死顺序（如26年17题直接考喀斯特水文10分，18题考中药小镇22分）。不管题号怎么变，认准设问类型直接套对应拆壳模具：
+        </div>
+        <div id="sandboxMolds"></div>
       </div>
-    </div>
 
-    <div class="card">
-      <div class="section-head">
-        <div class="section-title">🔬 真题「答案倒推」4 步操作法</div>
-        <span class="badge badge-accent">比盲刷有效十倍</span>
+      <!-- 真题答案倒推 4 步实操卡 -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">🧭 真题「答案倒推法」4 步标准动作</h2>
+          <span class="tag tag-green">零基础提分最快路径</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--ink-2);display:flex;flex-direction:column;gap:6px;">
+          <div><strong>第 1 步 · 前期别当考试计时测分：</strong>T0/T1底砖标黄后，按模块集中拆近4年广东真题（今天只拆地貌水文过程，明天只拆产业区位），摸清出题人底牌。</div>
+          <div><strong>第 2 步 · 题干、图表、标答三者并排摆开：</strong>直接看标准答案写了哪3~4个采分点，别怕“偷看答案”，真题是你最好的教材。</div>
+          <div><strong>第 3 步 · 拿标答回材料图里“破案连线”：</strong>标答写“利于排水”，回图圈出“等高线坡地”；标答写“水汽凝结”，回图圈出“气温与露点重合”。练出看到材料词秒反射术语的直觉。</div>
+          <div><strong>第 4 步 · 卡壳回本站剥根或打补丁：</strong>主干机制卡住就回「上帝视角」剥到第3层初中病根；纯冷门名词就扔进「真题补丁」3分钟问完即走。</div>
+        </div>
       </div>
-      <div class="small-muted">
-        1. <strong>先别计时：</strong>底砖点黄后按模块拆广东近 5 年真题，别当模拟考测分数。<br>
-        2. <strong>答案放旁边看：</strong>把题干、图表、标答三者并排摆开。<br>
-        3. <strong>拿答案去材料里找证据：</strong>标答写“水源充足”，立刻回图里找蓝线/湖泊/海拔，用笔连线训练“材料嗅觉”。<br>
-        4. <strong>遇到生词进「补丁盒」：</strong>只查这一个词的物理机制，查完立刻关掉，点绿对应底砖。
-      </div>
-    </div>
 
-    <div class="card">
-      <div class="section-head">
-        <div class="section-title">💾 进度存档与防丢失</div>
-        <span class="badge">纯本地存储</span>
-      </div>
-      <div class="small-muted">换手机或清浏览器缓存前，导出一份小文件留底，随时可一键恢复。</div>
-      <div class="btn-row">
-        <button class="primary-btn" onclick="exportBackup()">⬇️ 导出进度备份</button>
-        <button class="icon-btn" onclick="document.getElementById('importFile').click()">⬆️ 恢复进度备份</button>
-        <button class="icon-btn" style="color:var(--red)" onclick="resetAll()">🗑️ 清空重来</button>
-        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
-      </div>
-    </div>
-  </section>
+    </section>
 
-</main>
+  </main>
 
-<!-- Bottom Nav -->
-<nav class="bottom-nav">
-  <button class="nav-btn active" onclick="switchTab('map', this)">
-    <span class="nav-ico">🧭</span><span>通关地图</span>
-  </button>
-  <button class="nav-btn" onclick="switchTab('bricks', this)">
-    <span class="nav-ico">🧱</span><span>共享底砖</span>
-  </button>
-  <button class="nav-btn" onclick="switchTab('patch', this)">
-    <span class="nav-ico">🩹</span><span>真题补丁</span>
-  </button>
-  <button class="nav-btn" onclick="switchTab('sandbox', this)">
-    <span class="nav-ico">⚔️</span><span>沙盘备份</span>
-  </button>
-</nav>
-
-<div class="toast" id="toast"></div>
-
-<script>
-// ========== 核心底砖数据库 (全站唯一身份证，一处点绿全站联动) ==========
-const BRICKS = {
-  b_contour: {
-    id: 'b_contour', name: '等值线与图例破译 (等高/等压/等温)', cat: 'natural', weight: 10,
-    bound: '学到这就够：一眼分出山脊/山谷(河流在山谷)、陡缓坡、等压线密=风大；拿到图先扫图例和比例尺，不抠偏门地形剖面计算。',
-    rescue: ['r_latlon', 'r_cn_mt']
-  },
-  b_thermal: {
-    id: 'b_thermal', name: '热力环流 (冷热→升降→气压→风雨)', cat: 'natural', weight: 10,
-    bound: '学到这就够：闭眼画出“热上升低压易雨，冷下沉高压晴干”，会迁移到海陆风、山谷风、城市热岛，不搞复杂公式推导。',
-    rescue: ['r_latlon']
-  },
-  b_pressure: {
-    id: 'b_pressure', name: '气压带风带与季风机制', cat: 'natural', weight: 9,
-    bound: '学到这就够：懂低压多雨/高压少雨、风从海洋来湿润/陆地来干燥，能解释地中海、温海、季风成因；不死背7个带的精确纬度小数。',
-    rescue: ['r_world_base', 'r_season']
-  },
-  b_front: {
-    id: 'b_front', name: '锋面与常见天气系统 (冷/暖/准静止锋)', cat: 'natural', weight: 7,
-    bound: '学到这就够：分清冷锋(剧烈降温暴雨)、暖锋(连续阴雨)、准静止锋(梅雨)，能看懂锋面气旋符号，不抠极端气象台风眼动力学。',
-    rescue: ['r_coriolis']
-  },
-  b_water_bal: {
-    id: 'b_water_bal', name: '水量平衡与水循环 (来水 vs 去水)', cat: 'natural', weight: 10,
-    bound: '学到这就够：广东卷头号万能砖！凡问湖泊变大变小、沼泽湿地、盐度高低，全用“来水(降水/融雪/径流) vs 去水(蒸发/下渗/外泄)”推导。',
-    rescue: ['r_cn_river']
-  },
-  b_current: {
-    id: 'b_current', name: '洋流规律与海气作用', cat: 'natural', weight: 7,
-    bound: '学到这就够：牢记暖流增温增湿、寒流降温减湿(沿岸多沙漠/多雾/上升流渔场)；不死背全球小支流名字。',
-    rescue: ['r_world_base']
-  },
-  b_landform_in: {
-    id: 'b_landform_in', name: '内力作用与地质构造 (板块/褶皱/断层)', cat: 'natural', weight: 7,
-    bound: '学到这就够：分清碰撞造山/张裂裂谷、背斜向斜与地形倒置、断层(地垒地堑)，够用来给地貌演化定“第一步大背景”即可。',
-    rescue: ['r_cn_mt']
-  },
-  b_landform_out: {
-    id: 'b_landform_out', name: '外力过程 (风化/侵蚀搬运/沉积)', cat: 'natural', weight: 10,
-    bound: '学到这就够：死记“流速快/风大=侵蚀搬运，变慢=沉积(分选性)”；会按时间先后写冲积扇、河漫滩、三角洲、沙丘形成链条。',
-    rescue: ['r_coriolis', 'r_cn_river']
-  },
-  b_integrity: {
-    id: 'b_integrity', name: '自然整体性 (水土气生相互牵连)', cat: 'natural', weight: 9,
-    bound: '学到这就够：学会“牵一发动全身”的链式写法（例：植被少→涵养水源弱→水土流失→土壤薄→径流变率大），及土壤肥力(有机质积累vs分解)。',
-    rescue: ['r_world_base']
-  },
-  b_loc_nat: {
-    id: 'b_loc_nat', name: '自然区位翻译词库 (光/热/水/土/地)', cat: 'human', weight: 9,
-    bound: '学到这就够：不是死背！是看到材料里的海拔、昼夜温差、河流、黑土，能1秒翻译成对应采分术语，绝不脱离材料乱写。',
-    rescue: ['r_cn_mt', 'r_cn_river']
-  },
-  b_loc_hum: {
-    id: 'b_loc_hum', name: '人文区位翻译词库 (市/交/劳/科/政/集聚/环境)', cat: 'human', weight: 10,
-    bound: '学到这就够：涵盖农/工/服务业全部高频得分点，重点练懂“集聚降成本”“风频下风向避污染”“政策/交通拓市场”。',
-    rescue: ['r_cn_prov']
-  },
-  b_pop_city: {
-    id: 'b_pop_city', name: '人口推拉力与城镇地租规律', cat: 'human', weight: 7,
-    bound: '学到这就够：用“推力(逃离原因)+拉力(吸引原因)”拆人口迁移；市中心地租高做商业、郊区便宜放工业，结合老龄化/乡村振兴常识即可。',
-    rescue: ['r_cn_prov']
-  },
-  b_sustain: {
-    id: 'b_sustain', name: '可持续发展三板斧 + 3S技术分工', cat: 'human', weight: 8,
-    bound: '学到这就够：措施题兜底写“经济(延长产业链/附加值)+社会(就业/基建)+生态(治污/护林)”；3S记清RS看、GIS算、GNSS定位。',
-    rescue: []
-  },
-  b_earth_motion: {
-    id: 'b_earth_motion', name: '地球运动核心 (节气/昼夜长短/日影方向)', cat: 'natural', weight: 3, core: false,
-    bound: '低性价比后置区：只掌握二分二至日太阳直射点、日出日落方位与影子朝向；极度复杂的晨昏线几何计算直接放掉，性价比太低。',
-    rescue: ['r_latlon', 'r_season']
-  }
-};
-
-// ========== 隐藏的「空间底图急救砖」(默认不占主进度，标红才入待补) ==========
-const RESCUES = {
-  r_latlon: { id: 'r_latlon', name: '经纬网判读与东西南北方向', tip: '北增北纬、东增东经；不会定半球和风向时再点红。' },
-  r_coriolis: { id: 'r_coriolis', name: '地转偏向力基础口诀', tip: '北半球向右偏、南半球向左偏（决定河流冲刷岸和风向偏转）。' },
-  r_season: { id: 'r_season', name: '南北半球季节相反常识', tip: '7月北夏南冬、1月北冬南夏；别在南半球题里把夏冬季节看反。' },
-  r_cn_mt: { id: 'r_cn_mt', name: '中国主要山脉与三级阶梯轮廓', tip: '秦岭、天山、横断山、太行山等大致位置（判断迎风坡/地形阻挡用）。' },
-  r_cn_river: { id: 'r_cn_river', name: '中国主要大河与干湿区底图', tip: '长江、黄河、珠江、塔里木河及800mm/400mm等降水量线大致走向。' },
-  r_cn_prov: { id: 'r_cn_prov', name: '中国常见省区与经济带位置', tip: '粤港澳、长三角、京津冀、川渝、新疆、东北等大致区位与特征。' },
-  r_world_base: { id: 'r_world_base', name: '世界七大洲轮廓与关键海峡洋流', tip: '看到南美西岸(秘鲁寒流)、欧洲西部(西风)、东南亚能大概知道在哪。' }
-};
-
-// ========== 双轨模块定义 (按广东考场高频问法组织) ==========
-const MODULES = [
-  {
-    id: 'm_map', track: 'natural', core: true,
-    title: '1. 读图与等值线破译 (看图不瞎眼)',
-    sub: '全卷前置工具 · 不会看图例和等高线，后面大题全白给',
-    points: [
-      { id: 'p_map1', name: '等高线/等压线判读与选址应用', diff: '基础必拿', tip: '看穿山谷河流、陡坡防滑坡、水库大坝口、等压线密=风大。', bricks: ['b_contour'] }
-    ]
-  },
-  {
-    id: 'm_atmo', track: 'natural', core: true,
-    title: '2. 大气与气候推理 (降水/气温/风力成因)',
-    sub: '自然地理发动机 · 广东卷选填与大题最高频底层',
-    points: [
-      { id: 'p_atmo1', name: '局地环流与风向风力分析', diff: '核心中档', tip: '海陆风、山谷风、狭管效应、气压梯度力，高频考小尺度风场。', bricks: ['b_thermal', 'b_contour'] },
-      { id: 'p_atmo2', name: '某地降水多寡与气候特征归因', diff: '核心中档', tip: '从“水汽来源(风带/季风/洋流) + 抬升条件(地形/低压)”两头推。', bricks: ['b_thermal', 'b_pressure', 'b_current'] },
-      { id: 'p_atmo3', name: '天气突变与锋面过境过程', diff: '基础+中档', tip: '看天气预报折线图反推冷暖锋或准静止锋过境前后变化。', bricks: ['b_front', 'b_contour'] }
-    ]
-  },
-  {
-    id: 'm_water', track: 'natural', core: true,
-    title: '3. 水量平衡与河湖演替 (广东卷最爱)',
-    sub: '湖泊消长、湿地形成、海水盐度全靠“来水去水”一套算账',
-    points: [
-      { id: 'p_wat1', name: '湖泊面积/盐度变化与湿地成因', diff: '高频核心', tip: '直接套“收入(降水/融水/入湖) vs 支出(蒸发/下渗/外泄)”。', bricks: ['b_water_bal', 'b_thermal', 'b_contour'] },
-      { id: 'p_wat2', name: '洋流对沿岸气候、海雾与渔场影响', diff: '中档必拿', tip: '寒流遇暖湿气易起雾；离岸风+上升流带营养盐成渔场。', bricks: ['b_current', 'b_pressure'] }
-    ]
-  },
-  {
-    id: 'm_land', track: 'natural', core: true,
-    title: '4. 内外力与地貌演化过程 (大题拉分王)',
-    sub: '广东卷极爱考“描述某地貌如何一步步形成”，拼的是因果链条',
-    points: [
-      { id: 'p_land1', name: '流水/风力堆积与侵蚀地貌过程', diff: '大题核心', tip: '冲积扇、河漫滩、三角洲、沙丘移动：必须按时间先后写出搬运→减速→沉积。', bricks: ['b_landform_out', 'b_water_bal', 'b_contour'] },
-      { id: 'p_land2', name: '地质构造背景与内外力共同塑造', diff: '中档偏难', tip: '先写内力抬升/下陷定架子，再写外力侵蚀/填平。', bricks: ['b_landform_in', 'b_landform_out'] }
-    ]
-  },
-  {
-    id: 'm_eco', track: 'natural', core: true,
-    title: '5. 植被、土壤与自然整体性 (微观生态)',
-    sub: '近年广东卷新宠 · 专门拿冻土、林线、泥炭、红树林考因果迁移',
-    points: [
-      { id: 'p_eco1', name: '土壤肥力/盐碱化与植被适应特征', diff: '高频拉分', tip: '低温抑制分解易积有机质；降水少蒸发旺易盐碱化；牵一发动全身。', bricks: ['b_integrity', 'b_water_bal', 'b_pressure'] }
-    ]
-  },
-  {
-    id: 'm_earth', track: 'natural', core: false,
-    title: '6. 地球运动与时间日影 (低性价比后置区)',
-    sub: '默认藏起 · 仅占1-2道选择，学完核心主盘有余力再看',
-    points: [
-      { id: 'p_earth1', name: '特定节气的昼夜长短与日影方向', diff: '低性价比', tip: '只抓夏至/冬至日出方位和正午影子朝向，复杂球面计算直接弃。', bricks: ['b_earth_motion'] }
-    ]
-  },
-  {
-    id: 'm_ind', track: 'human', core: true,
-    title: '7. 农业、工业与服务业区位翻译 (主拿分盘)',
-    sub: '别死背课本案例！用共享区位骨架把材料句子翻译成采分黑话',
-    points: [
-      { id: 'p_ind1', name: '特色农业区位与品质优良原因', diff: '必拿高分', tip: '光照足、温差大、病虫害少、水质好 + 市场交通冷链技术。', bricks: ['b_loc_nat', 'b_loc_hum', 'b_contour'] },
-      { id: 'p_ind2', name: '工业集聚、产业转移与升级原因', diff: '大题常客', tip: '成本(地价/人工/原料) + 集聚效应(共用基建/降运费) + 市场政策。', bricks: ['b_loc_hum', 'b_sustain'] }
-    ]
-  },
-  {
-    id: 'm_city', track: 'human', core: true,
-    title: '8. 人口流动与城镇空间结构',
-    sub: '贴近国情常识 · 抓住“推拉力”和“地租高低”两条硬逻辑',
-    points: [
-      { id: 'p_city1', name: '人口迁移、老龄化与城乡功能布局', diff: '基础+中档', tip: '商业抢中心、工厂去郊区且避上风向；结合乡村振兴与产业带就业分析。', bricks: ['b_pop_city', 'b_loc_hum', 'b_contour'] }
-    ]
-  },
-  {
-    id: 'm_reg', track: 'human', core: true,
-    title: '9. 区域生态治理与可持续发展 (大题保底)',
-    sub: '管它外国哪个陌生盆地，把原理平移过去+三板斧绝不留白',
-    points: [
-      { id: 'p_reg1', name: '荒漠化/水土流失治理与资源安全', diff: '压轴抢分', tip: '先从自然整体性找病因，再用“经济+社会+生态”三板斧结合材料写措施。', bricks: ['b_sustain', 'b_integrity', 'b_water_bal', 'b_loc_hum'] }
-    ]
-  }
-];
-
-// ========== 状态存储 ==========
-const STORAGE_KEY = 'gd_geo_radar_v1';
-let state = {
-  theme: 'light',
-  mode: 'core',
-  brickStatus: {},   // id -> { st: 0|1|2, ts: timestamp }
-  rescueFlag: {},    // id -> boolean (true = 标红加入待补)
-  patches: [
-    { id: 1, term: '辐射逆温', done: false },
-    { id: 2, term: '盐结晶风化', done: false }
-  ],
-  openModules: { m_map: true, m_atmo: true },
-  openPoints: {},
-  brickFilter: 'all'
-};
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      state = { ...state, ...parsed };
-    }
-  } catch (e) {}
-  applyTheme();
-}
-
-function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-}
-
-function getBrickObj(id) {
-  return state.brickStatus[id] || { st: 0, ts: 0 };
-}
-
-function isStale(id) {
-  const o = getBrickObj(id);
-  if (o.st !== 2 || !o.ts) return false;
-  return (Date.now() - o.ts) > 14 * 24 * 3600 * 1000;
-}
-
-function cycleBrick(id) {
-  const cur = getBrickObj(id);
-  const next = (cur.st + 1) % 3;
-  state.brickStatus[id] = { st: next, ts: next === 2 ? Date.now() : 0 };
-  saveState();
-  renderAll();
-  const labels = ['🔴 标为未学', '🟡 标为懂机制(能看懂标答)', '🟢 标为真题倒推过关！全站同步'];
-  showToast(labels[next]);
-}
-
-function toggleRescueFlag(rid) {
-  state.rescueFlag[rid] = !state.rescueFlag[rid];
-  saveState();
-  renderAll();
-  showToast(state.rescueFlag[rid] ? '🔴 已加入待补清单（底砖库可集中看）' : '✅ 已移出待补清单');
-}
-
-function copyAIPrompt(brickId, customTerm) {
-  let prompt = '';
-  if (customTerm) {
-    prompt = `我是广东新高考地理自学生，正在用真题倒推法刷题，刚遇到一个生僻黑话【${customTerm}】。请你只做3件事，绝不长篇大论：\n1. 用大白话讲清它的底层物理/地理因果链条（控制在5行内）；\n2. 告诉我广东卷题干或图表里出现什么关键词/线索时，我该联想到它；\n3. 给我1句能直接写进大题标答里的标准采分句式。`;
-  } else {
-    const b = BRICKS[brickId];
-    prompt = `我是广东新高考地理自学生，目标稳拿赋分中上，正在攻克核心底砖【${b.name}】。\n【我的深度边界】${b.bound}\n请按以下要求教我，禁止照搬冗长教材、禁止给死板脱离材料的模板：\n1. 用极简的“A→B→C”因果链讲透底层机制；\n2. 列出广东高考真题材料/图表里最常触发这个考点的3个“线索词”和对应翻译成标答的黑话；\n3. 给我出1道极短的“材料翻译小测”（给2句话背景，让我说出对应的地理术语），等我回答后再批改。`;
-  }
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(prompt).then(() => showToast('📋 已复制专属指令，切去外部 AI 粘贴即可')).catch(() => fallbackCopy(prompt));
-  } else {
-    fallbackCopy(prompt);
-  }
-}
-
-function fallbackCopy(text) {
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  document.body.appendChild(ta);
-  ta.select();
-  document.execCommand('copy');
-  document.body.removeChild(ta);
-  showToast('📋 已复制专属指令，切去外部 AI 粘贴即可');
-}
-
-// 计算每块砖在当前模式下关联了多少考点
-function getBrickLinkCount(brickId) {
-  let count = 0;
-  MODULES.forEach(m => {
-    if (state.mode === 'core' && !m.core) return;
-    m.points.forEach(p => {
-      if (p.bricks.includes(brickId)) count++;
-    });
-  });
-  return count;
-}
-
-function getStatusBtnHTML(id) {
-  const o = getBrickObj(id);
-  if (o.st === 2 && isStale(id)) {
-    return `<button class="status-btn st-stale" onclick="event.stopPropagation();cycleBrick('${id}')">⏳ 绿灯超14天·回测</button>`;
-  }
-  const map = [
-    { cls: 'st-0', txt: '🔴 未学会' },
-    { cls: 'st-1', txt: '🟡 懂机制' },
-    { cls: 'st-2', txt: '🟢 真题过关' }
-  ];
-  return `<button class="status-btn ${map[o.st].cls}" onclick="event.stopPropagation();cycleBrick('${id}')">${map[o.st].txt}</button>`;
-}
-
-function renderBrickCard(b, uniquePrefix) {
-  const links = getBrickLinkCount(b.id);
-  const rescues = (b.rescue || []).map(rid => RESCUES[rid]).filter(Boolean);
-  const flaggedCount = rescues.filter(r => state.rescueFlag[r.id]).length;
-  const rKey = `${uniquePrefix}_${b.id}`;
-  let rescueHTML = '';
-  if (rescues.length > 0) {
-    rescueHTML = `
-      <button class="rescue-toggle" onclick="toggleDrawer('res_${rKey}')">
-        🗺️ 看不懂图/缺空间底图？展开底图急救 (${rescues.length}${flaggedCount ? ' · 已标红'+flaggedCount : ''}) ▾
+  <!-- 底部单手四格导航栏 -->
+  <nav class="bottom-nav" aria-label="主功能导航">
+    <div class="bottom-nav-inner">
+      <button class="nav-item active" id="navBtnMap" data-tab="map" onclick="App.switchTab('map')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5"/></svg>
+        <span>上帝视角</span>
       </button>
-      <div class="rescue-box" id="res_${rKey}">
-        <div class="small-muted" style="margin-bottom:5px;color:var(--warm);">默认不占主进度；只有你真卡在这，点红才会进待补清单：</div>
-        ${rescues.map(r => {
-          const fl = !!state.rescueFlag[r.id];
-          return `
-            <div class="rescue-row">
-              <div><strong>${r.name}</strong><div class="small-muted">${r.tip}</div></div>
-              <button class="rescue-btn ${fl ? 'flagged' : ''}" onclick="toggleRescueFlag('${r.id}')">${fl ? '🔴 待补中' : '+ 我缺这个'}</button>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    `;
-  }
-  return `
-    <div class="brick-card">
-      <div class="brick-top">
-        <div class="brick-name">${b.name}</div>
-        ${getStatusBtnHTML(b.id)}
-      </div>
-      <div class="brick-bound">${b.bound}</div>
-      <div class="brick-footer">
-        <span class="small-muted">联动 <strong>${links}</strong> 个高频考点 · 权重 ${b.weight}/10</span>
-        <button class="ai-btn" onclick="copyAIPrompt('${b.id}')">📋 复制给AI讲机制</button>
-      </div>
-      ${rescueHTML}
+      <button class="nav-item" id="navBtnBricks" data-tab="bricks" onclick="App.switchTab('bricks')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="8" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg>
+        <span>共享底砖</span>
+      </button>
+      <button class="nav-item" id="navBtnPatch" data-tab="patch" onclick="App.switchTab('patch')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5a4.5 4.5 0 0 1 6 6l-11 11a4.5 4.5 0 0 1-6-6z"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        <span>真题补丁</span>
+      </button>
+      <button class="nav-item" id="navBtnSandbox" data-tab="sandbox" onclick="App.switchTab('sandbox')">
+        <span class="nav-dot" id="vaultDot" title="有新改动未复制口令备份"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V7z"/><polyline points="9 12 11 14 15 10"/></svg>
+        <span>考场&amp;存档</span>
+      </button>
     </div>
-  `;
-}
+  </nav>
 
-function renderROI() {
-  const activeBricks = Object.values(BRICKS).filter(b => {
-    if (state.mode === 'core' && b.core === false) return false;
-    return getBrickObj(b.id).st < 2;
-  });
-  activeBricks.sort((a, b) => {
-    const scoreA = getBrickLinkCount(a.id) * a.weight + (getBrickObj(a.id).st === 0 ? 5 : 0);
-    const scoreB = getBrickLinkCount(b.id) * b.weight + (getBrickObj(b.id).st === 0 ? 5 : 0);
-    return scoreB - scoreA;
-  });
-  const top3 = activeBricks.slice(0, 3);
-  const el = document.getElementById('roiList');
-  if (top3.length === 0) {
-    el.innerHTML = `<div class="roi-item" style="text-align:center;color:var(--green);font-weight:700;">🎉 当前模式下的核心底砖已全部真题过关！可以去刷整套广东真题实战了。</div>`;
-    return;
-  }
-  el.innerHTML = top3.map((b, idx) => {
-    const links = getBrickLinkCount(b.id);
-    return `
-      <div class="roi-item">
-        <div class="roi-top">
-          <div><span class="roi-rank">#${idx + 1}</span><strong>${b.name}</strong></div>
-          ${getStatusBtnHTML(b.id)}
-        </div>
-        <div class="roi-meta">撬动 <strong>${links}</strong> 个考点 · 广东卷权重 ${b.weight}/10 · ${b.bound.slice(0, 34)}...</div>
-        <div class="roi-actions">
-          <button class="ai-btn" onclick="copyAIPrompt('${b.id}')">📋 复制给AI学这块</button>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function renderTrack(trackName, containerId) {
-  const mods = MODULES.filter(m => m.track === trackName && (state.mode === 'all' || m.core));
-  const el = document.getElementById(containerId);
-  el.innerHTML = mods.map(m => {
-    const uniqueBrickIds = [...new Set(m.points.flatMap(p => p.bricks))];
-    const greenCount = uniqueBrickIds.filter(id => getBrickObj(id).st === 2).length;
-    const pct = uniqueBrickIds.length ? Math.round((greenCount / uniqueBrickIds.length) * 100) : 0;
-    const isOpen = !!state.openModules[m.id];
-
-    const pointsHTML = m.points.map(p => {
-      const pGreen = p.bricks.filter(id => getBrickObj(id).st === 2).length;
-      const pYellowOrGreen = p.bricks.filter(id => getBrickObj(id).st >= 1).length;
-      const allGreen = pGreen === p.bricks.length;
-      const allKnown = pYellowOrGreen === p.bricks.length;
-      const pOpen = !!state.openPoints[p.id];
-      let readyBadge = `<span class="badge">${p.diff}</span>`;
-      if (allGreen) readyBadge = `<span class="badge badge-green">✅ 底砖全绿·真题已通</span>`;
-      else if (allKnown) readyBadge = `<span class="badge badge-warm">⚡ 机制已懂·可拆真题</span>`;
-
-      return `
-        <div class="point-box">
-          <div class="point-top">
-            <div class="point-name">${p.name}</div>
-            ${readyBadge}
-          </div>
-          <div class="point-tip">${p.tip}</div>
-          <button class="peel-btn" onclick="togglePoint('${p.id}')">
-            <span>🧅 ${trackName === 'natural' ? '剥开看底层因果砖' : '展开所需共享翻译砖'} (${pGreen}/${p.bricks.length} 绿)</span>
-            <span>${pOpen ? '收起 ▲' : '展开 ▼'}</span>
-          </button>
-          <div class="bricks-wrap ${pOpen ? 'open' : ''}">
-            ${p.bricks.map(bid => renderBrickCard(BRICKS[bid], p.id)).join('')}
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    return `
-      <div class="module-card ${isOpen ? 'open' : ''}">
-        <div class="module-head" onclick="toggleModule('${m.id}')">
-          <div class="module-left">
-            <div class="module-title">
-              <span>${m.title}</span>
-              ${!m.core ? '<span class="badge badge-purple">后置</span>' : ''}
-            </div>
-            <div class="module-sub">${m.sub}</div>
-            <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
-          </div>
-          <div style="text-align:right;flex-shrink:0;">
-            <div style="font-size:13px;font-weight:800;color:var(--accent);">${pct}%</div>
-            <div class="small-muted">${isOpen ? '▲' : '▼'}</div>
-          </div>
-        </div>
-        <div class="module-body">${pointsHTML}</div>
-      </div>
-    `;
-  }).join('');
-}
-
-function renderBricksLibrary() {
-  const el = document.getElementById('bricksLibrary');
-  if (state.brickFilter === 'rescue') {
-    const list = Object.values(RESCUES);
-    list.sort((a, b) => (state.rescueFlag[b.id] ? 1 : 0) - (state.rescueFlag[a.id] ? 1 : 0));
-    el.innerHTML = `
-      <div class="card">
-        <div class="section-title" style="margin-bottom:8px;">🗺️ 空间底图急救包 (缺哪块补哪块)</div>
-        ${list.map(r => {
-          const fl = !!state.rescueFlag[r.id];
-          return `
-            <div class="rescue-row" style="padding:10px 0;">
-              <div>
-                <strong>${r.name}</strong>
-                <div class="small-muted">${r.tip}</div>
-              </div>
-              <button class="rescue-btn ${fl ? 'flagged' : ''}" onclick="toggleRescueFlag('${r.id}')">${fl ? '🔴 待补中' : '平时够用'}</button>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    `;
-    return;
-  }
-
-  let list = Object.values(BRICKS).filter(b => state.mode === 'all' || b.core !== false);
-  if (state.brickFilter === 'natural') list = list.filter(b => b.cat === 'natural');
-  if (state.brickFilter === 'human') list = list.filter(b => b.cat === 'human');
-  if (state.brickFilter === 'todo') list = list.filter(b => getBrickObj(b.id).st < 2);
-
-  list.sort((a, b) => (getBrickLinkCount(b.id) * b.weight) - (getBrickLinkCount(a.id) * a.weight));
-  if (list.length === 0) {
-    el.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">当前筛选下没有未过关的底砖啦 🎉</div>`;
-    return;
-  }
-  el.innerHTML = list.map(b => renderBrickCard(b, 'lib')).join('');
-}
-
-function renderPatches() {
-  const el = document.getElementById('patchList');
-  if (!state.patches.length) {
-    el.innerHTML = `<div class="small-muted" style="text-align:center;padding:12px;">暂无补丁词条，拆真题遇到陌生黑话再随手记。</div>`;
-    return;
-  }
-  el.innerHTML = state.patches.map(p => `
-    <div class="patch-item">
-      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-        <button class="status-btn ${p.done ? 'st-2' : 'st-0'}" onclick="togglePatch(${p.id})">${p.done ? '🟢 已懂' : '🔴 待查'}</button>
-        <strong style="word-break:break-all;${p.done ? 'text-decoration:line-through;opacity:0.6;' : ''}">${p.term}</strong>
-      </div>
-      <div style="display:flex;gap:6px;flex-shrink:0;">
-        <button class="ai-btn" onclick="copyAIPrompt(null, '${p.term.replace(/'/g, "\\'")}')">📋 问AI</button>
-        <button class="icon-btn" style="padding:4px 8px;" onclick="delPatch(${p.id})">✕</button>
-      </div>
+  <!-- 移动端底部抽屉 (防假会自检 / 外部AI四模指令舱 / 3分钟摸底 / 链接恢复) -->
+  <div class="sheet-backdrop" id="sheetBackdrop" onclick="if(event.target===this)App.closeSheet()">
+    <div class="sheet-panel" role="dialog" aria-modal="true">
+      <div class="sheet-grabber"></div>
+      <div id="sheetBody"></div>
     </div>
-  `).join('');
-}
+  </div>
 
-function renderStats() {
-  const activeBricks = Object.values(BRICKS).filter(b => state.mode === 'all' || b.core !== false);
-  const greenCount = activeBricks.filter(b => getBrickObj(b.id).st === 2).length;
-  document.getElementById('statGreen').textContent = `${greenCount}/${activeBricks.length}`;
+  <!-- 轻提示 Toast -->
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
-  let readyPoints = 0;
-  MODULES.forEach(m => {
-    if (state.mode === 'core' && !m.core) return;
-    m.points.forEach(p => {
-      if (p.bricks.every(id => getBrickObj(id).st >= 1)) readyPoints++;
-    });
-  });
-  document.getElementById('statReady').textContent = readyPoints;
-
-  const rescueCount = Object.values(state.rescueFlag).filter(Boolean).length;
-  document.getElementById('statRescue').textContent = rescueCount;
-}
-
-function renderAll() {
-  renderStats();
-  renderROI();
-  renderTrack('natural', 'trackNatural');
-  renderTrack('human', 'trackHuman');
-  renderBricksLibrary();
-  renderPatches();
-}
-
-// ========== 交互动作 ==========
-function toggleModule(id) {
-  state.openModules[id] = !state.openModules[id];
-  saveState();
-  renderAll();
-}
-function togglePoint(id) {
-  state.openPoints[id] = !state.openPoints[id];
-  saveState();
-  renderAll();
-}
-function toggleDrawer(domId) {
-  const el = document.getElementById(domId);
-  if (el) el.classList.toggle('open');
-}
-function setMode(m) {
-  state.mode = m;
-  document.getElementById('modeCore').classList.toggle('active', m === 'core');
-  document.getElementById('modeAll').classList.toggle('active', m === 'all');
-  saveState();
-  renderAll();
-  showToast(m === 'core' ? '🎯 已切到高性价比主盘（自动隐藏低效偏题）' : '🌐 已展开完整全图');
-}
-function setBrickFilter(f, btn) {
-  state.brickFilter = f;
-  document.querySelectorAll('#brickFilters .pill').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderBricksLibrary();
-}
-function switchTab(tab, btn) {
-  document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
-  document.getElementById('tab-' + tab).classList.add('active');
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-function applyTheme() {
-  document.documentElement.setAttribute('data-theme', state.theme);
-  document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️ 浅色' : '🌙 深色';
-}
-function toggleTheme() {
-  state.theme = state.theme === 'dark' ? 'light' : 'dark';
-  applyTheme();
-  saveState();
-}
-function addPatch() {
-  const inp = document.getElementById('patchInput');
-  const val = inp.value.trim();
-  if (!val) return;
-  state.patches.unshift({ id: Date.now(), term: val, done: false });
-  inp.value = '';
-  saveState();
-  renderPatches();
-  showToast('🩹 已记入真题补丁盒');
-}
-function togglePatch(id) {
-  const p = state.patches.find(x => x.id === id);
-  if (p) p.done = !p.done;
-  saveState();
-  renderPatches();
-}
-function delPatch(id) {
-  state.patches = state.patches.filter(x => x.id !== id);
-  saveState();
-  renderPatches();
-}
-function exportBackup() {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `广东地理通关进度_${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast('⬇️ 进度备份已下载');
-}
-function importBackup(ev) {
-  const file = ev.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    try {
-      const data = JSON.parse(e.target.result);
-      state = { ...state, ...data };
-      saveState();
-      applyTheme();
-      renderAll();
-      showToast('✅ 进度备份已成功恢复！');
-    } catch (err) {
-      showToast('❌ 备份文件格式不对');
-    }
-  };
-  reader.readAsText(file);
-}
-function resetAll() {
-  if (!confirm('确定清空所有红黄绿灯和补丁记录吗？建议先点导出备份。')) return;
-  localStorage.removeItem(STORAGE_KEY);
-  location.reload();
-}
-let toastTimer;
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
-}
-
-loadState();
-document.getElementById('modeCore').classList.toggle('active', state.mode === 'core');
-document.getElementById('modeAll').classList.toggle('active', state.mode === 'all');
-renderAll();
-</script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+{
+  "name": "希的高考地理上帝视角 V1",
+  "short_name": "地理上帝视角",
+  "description": "广东2027新高考地理赋分制信息战雷达 · 三层剥根 · 防假会 · 外部AI指令舱",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F3EFE6",
+  "theme_color": "#1D5B47",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
